@@ -1,0 +1,441 @@
+:root{
+  --bg-dark-1: #081124;
+  --bg-dark-2: #1b1630;
+  --glass: rgba(255,255,255,0.04);
+  --card-bg: rgba(255,255,255,0.03);
+  --accent-1: #ffd166; /* warm gold */
+  --accent-2: #06b6d4; /* cyan */
+  --accent-3: #9b5cf6; /* purple */
+  --muted: #bfc7d6;
+  --white: #ffffff;
+  --max-width: 1100px;
+  --radius: 14px;
+  --transition: 300ms cubic-bezier(.22,.9,.3,1);
+}
+
+/* -------------------------
+   Base reset
+   ------------------------- */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--muted);
+  background:
+    radial-gradient(1200px 500px at 10% 10%, rgba(155,92,246,0.10), transparent 12%),
+    radial-gradient(900px 450px at 95% 90%, rgba(6,182,212,0.06), transparent 12%),
+    linear-gradient(180deg, var(--bg-dark-1) 0%, var(--bg-dark-2) 100%);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:2.25rem 1.25rem;
+  line-height:1.45;
+  overflow-y:auto;
+}
+
+/* subtle page vignette */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.25));
+  mix-blend-mode:multiply;
+}
+
+/* -------------------------
+   Layout utilities
+   ------------------------- */
+.container{
+  width:100%;
+  max-width:var(--max-width);
+  margin:0 auto;
+}
+
+/* visually-hidden helper */
+.visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap;border:0;padding:0;margin:-1px}
+
+/* -------------------------
+   Header
+   ------------------------- */
+.site-header{
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: calc(var(--radius));
+  border: 1px solid rgba(255,255,255,0.03);
+  padding: .75rem .9rem;
+  margin-bottom:1.25rem;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.02) inset;
+}
+.header-inner{
+  display:flex;
+  gap:1rem;
+  align-items:center;
+  justify-content:space-between;
+  max-width:var(--max-width);
+  margin:0 auto;
+}
+
+/* brand */
+.brand{
+  display:flex;
+  gap:.75rem;
+  align-items:center;
+  text-decoration:none;
+  color:var(--white);
+}
+.brand-text{
+  font-weight:700;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size:1.05rem;
+  letter-spacing:.2px;
+  color: var(--white);
+}
+.brand-text small{
+  display:block;
+  font-size:.625rem;
+  color: var(--muted);
+  font-weight:600;
+  letter-spacing:.6px;
+  margin-top:2px;
+}
+
+/* nav */
+.nav-list{
+  list-style:none;
+  display:flex;
+  gap:1rem;
+  margin:0;
+  padding:0;
+}
+.nav-list a{
+  color:var(--muted);
+  text-decoration:none;
+  padding:.45rem .6rem;
+  border-radius:8px;
+  transition:color var(--transition), background var(--transition), transform var(--transition);
+  font-weight:600;
+}
+.nav-list a:hover{
+  color:var(--bg-dark-2);
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  transform:translateY(-3px);
+  box-shadow: 0 6px 18px rgba(6,182,212,0.08), 0 1px 0 rgba(255,255,255,0.03) inset;
+}
+
+/* -------------------------
+   Hero
+   ------------------------- */
+.hero{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: calc(var(--radius) + 4px);
+  padding:2rem;
+  display:grid;
+  grid-template-columns: 1fr 360px;
+  gap:1.25rem;
+  align-items:stretch;
+  box-shadow: 0 30px 80px rgba(6,18,35,0.5);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* hero copy */
+.hero-copy{padding: .5rem 0}
+.hero-title{
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight:700;
+  font-size:2.05rem;
+  line-height:1.02;
+  margin:0 0 .6rem 0;
+  color:transparent;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+  -webkit-background-clip:text;
+  background-clip:text;
+  text-shadow: 0 6px 20px rgba(155,92,246,0.10);
+}
+.lead{
+  color:var(--muted);
+  margin-bottom:1rem;
+  max-width:54ch;
+}
+
+/* hero benefits */
+.hero-benefits{
+  list-style:none;
+  margin:1rem 0 1.25rem 0;
+  padding:0;
+  display:flex;
+  gap:.8rem;
+  flex-wrap:wrap;
+}
+.hero-benefits li{
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:.45rem .7rem;
+  border-radius:999px;
+  font-weight:700;
+  color:var(--white);
+  font-size:.9rem;
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 8px 20px rgba(6,182,212,0.04);
+}
+
+/* hero actions (buttons) */
+.btn{
+  display:inline-block;
+  padding:.8rem 1.2rem;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:700;
+  cursor:default;
+  border: none;
+  color:var(--bg-dark-1);
+  transition: all var(--transition);
+  box-shadow: 0 6px 20px rgba(16,24,40,0.5);
+}
+.btn-hero{
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  color: #041021;
+  font-size:1.05rem;
+  transform:translateZ(0);
+}
+.btn-hero:hover{
+  transform:translateY(-6px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(6,182,212,0.12), 0 6px 18px rgba(155,92,246,0.08);
+}
+.btn-ghost{
+  background:transparent;
+  color:var(--muted);
+  border: 1px solid rgba(255,255,255,0.03);
+  padding:.6rem 1rem;
+}
+
+/* trust badges */
+.trustline{margin-top:1rem;color:var(--muted)}
+.badge{
+  background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  color:var(--white);
+  padding:.2rem .5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.03);
+  margin-left:.6rem;
+  font-weight:700;
+  font-size:0.78rem;
+}
+
+/* hero card - agent info */
+.hero-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  padding:1.1rem;
+  display:flex;
+  gap:1rem;
+  align-items:center;
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+  transform:translateY(-6px);
+}
+.agent-photo{
+  width:96px;
+  height:96px;
+  flex:0 0 96px;
+  border-radius:50%;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border: 4px solid rgba(255,255,255,0.03);
+  background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(155,92,246,0.03));
+  box-shadow: 0 8px 30px rgba(155,92,246,0.12);
+}
+.agent-photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+.agent-info{flex:1; color:var(--muted)}
+.agent-name{margin:0; color:var(--accent-1); font-weight:800; font-family:"Playfair Display", serif; font-size:1.05rem}
+.agent-role{margin:.25rem 0 .6rem 0; color:var(--muted); font-weight:600}
+.agent-meta, .agent-contact a{color:var(--muted); font-size:.9rem; text-decoration:none}
+
+/* quick stats within hero card */
+.quick-stats{
+  display:flex;
+  gap:1rem;
+  margin-top:.5rem;
+}
+.quick-stats div{background:rgba(255,255,255,0.02); padding:.35rem .6rem; border-radius:8px; color:var(--white); font-weight:700; font-size:.85rem; text-align:center}
+.quick-stats small{display:block;font-weight:600;color:var(--muted);font-size:.68rem}
+
+/* subtle float animation on hero card */
+@keyframes floaty {
+  0%{ transform: translateY(-6px) }
+  50%{ transform: translateY(-2px) }
+  100%{ transform: translateY(-6px) }
+}
+.hero-card{ animation: floaty 6s ease-in-out infinite }
+
+/* -------------------------
+   Services
+   ------------------------- */
+.section{padding:2rem 0; margin-top:1rem}
+.services .services-grid{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:1rem;
+  margin-top:1rem;
+}
+.service-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;
+  padding:1.15rem;
+  border:1px solid rgba(255,255,255,0.025);
+  box-shadow: 0 12px 30px rgba(6,18,35,0.6);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.service-card h3{color:var(--accent-2); margin-bottom:.6rem; font-size:1.05rem}
+.service-card p{color:var(--muted); font-size:.95rem}
+
+.service-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 30px 90px rgba(155,92,246,0.12);
+  border: 1px solid rgba(155,92,246,0.18);
+}
+
+/* -------------------------
+   Trust stats
+   ------------------------- */
+.trust-grid{
+  display:flex;
+  gap:1rem;
+  justify-content:space-between;
+  margin-top:1rem;
+}
+.trust-item{
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:1rem;
+  border-radius:12px;
+  flex:1;
+  text-align:center;
+  border:1px solid rgba(255,255,255,0.03);
+}
+.trust-item strong{display:block;font-size:1.35rem;color:var(--accent-1); font-weight:900}
+.trust-item span{display:block;color:var(--muted); margin-top:.4rem}
+
+/* -------------------------
+   Testimonials
+   ------------------------- */
+.testimonials blockquote{
+  background: linear-gradient(180deg, rgba(155,92,246,0.02), rgba(6,182,212,0.01));
+  border-left: 4px solid rgba(255,255,255,0.05);
+  padding:1rem 1.25rem;
+  border-radius: 10px;
+  color:var(--white);
+  margin: .6rem 0;
+  font-style:normal;
+}
+.testimonials cite{display:block; margin-top:.6rem;color:var(--muted)}
+
+/* -------------------------
+   Contact
+   ------------------------- */
+.contact .container{
+  display:flex;
+  gap:2rem;
+  align-items:flex-start;
+  justify-content:space-between;
+}
+.contact h2{color:var(--accent-3)}
+.contact p{color:var(--muted)}
+.contact a{color:var(--accent-2); text-decoration:none}
+.contact a:hover{text-decoration:underline}
+
+/* -------------------------
+   Footer & Social list
+   ------------------------- */
+.site-footer{
+  margin-top:2rem;
+  padding:1.25rem 0 .5rem 0;
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+.footer-grid{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  margin-bottom:.8rem;
+}
+
+/* footer brand */
+.footer-brand strong{color:var(--white); display:block}
+.footer-links a{color:var(--muted); text-decoration:none; margin-right:.8rem}
+.footer-links a:hover{color:var(--accent-1)}
+
+/* Social list styling (icons left, handles right) */
+.social{
+  border-top:1px dashed rgba(255,255,255,0.02);
+  padding-top:.9rem;
+  margin-bottom:.6rem;
+}
+.social-list{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  gap:.45rem;
+  max-width:480px;
+}
+.social-list li{
+  display:flex;
+  align-items:center;
+  justify-content:space-between; /* icon left, handle right */
+  padding:.45rem .6rem;
+  background: linear-gradient(90deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.02);
+  color:var(--muted);
+  font-weight:700;
+  font-size:.95rem;
+}
+
+/* icon left */
+.social-list li i{
+  width:28px;
+  text-align:center;
+  margin-right:.6rem;
+  font-size:1.05rem;
+}
+
+/* brand colors for icons */
+.social-list li .fa-facebook{ color:#1877F2; filter: drop-shadow(0 6px 18px rgba(24,119,242,0.08)); }
+.social-list li .fa-instagram{ color:#E1306C; filter: drop-shadow(0 6px 18px rgba(225,48,108,0.08)); }
+.social-list li .fa-linkedin{ color:#0A66C2; filter: drop-shadow(0 6px 18px rgba(10,102,194,0.06)); }
+.social-list li .fa-snapchat{ color:#FFFC00; text-shadow: 0 1px 0 rgba(0,0,0,0.6); }
+
+/* right side handle style - the anonymous text node sits here so we style whole li */
+.social-list li::after{
+  content:"";
+  display:none; /* placeholder to avoid interfering with fallback; text node used normally */
+}
+
+/* footer bottom */
+.footer-bottom{
+  color:var(--muted);
+  text-align:center;
+  font-size:.9rem;
+  margin-top:.25rem;
+}
+
+/* -------------------------
+   Small screens (graceful)
+   ------------------------- */
+@media (max-width: 900px){
+  .hero{ grid-template-columns: 1fr; padding:1.25rem }
+  .services .services-grid{ grid-template-columns: 1fr; }
+  .container{ padding:0 1rem }
+  .header-inner{ flex-direction:column; gap:.6rem; align-items:flex-start }
+  .quick-stats{ display:none }
+}
+
+/* -------------------------
+   Micro animations & accessibility
+   ------------------------- */
+.btn, .nav-list a, .service-card, .social-list li{
+  will-change: transform, box-shadow;
+}
+:focus{outline: 3px dashed rgba(255,193,7,0.22); outline-offset: 3px}
